@@ -2,7 +2,7 @@
 
 ## Introduction
 
-This directory contains firmware images for the reSpeaker Flex XVF3800, in `usb/` (USB DFU images) and `i2s/` (I2S slave images). Select the firmware image that matches the required interface, mic geometry, sample rate, and number of capture channels.
+This directory contains firmware images for the reSpeaker Flex XVF3800, organized by interface and version under `usb/v<x.y.z>/` (USB DFU images) and `i2s/v<x.y.z>/` (I2S master / `inthost` images). Select the firmware image that matches the required interface, mic geometry, sample rate, and number of capture channels.
 
 Firmware file names follow the pattern:
 
@@ -10,10 +10,16 @@ Firmware file names follow the pattern:
 respeaker_flex_<interface>_<geometry><sample-rate><channels>_v<x.y.z>.bin
 ```
 
-- **interface**: `usb` or `i2s`
+- **interface**: `usb` (USB audio / DFU) or `i2s` (I2S master, `inthost`, I2C control)
 - **geometry**: `c` — 4-mic circular array (44 mm spacing); `l` — 4-mic linear array (33 mm spacing)
 - **sample-rate**: `16k` — 16 kHz; `48k` — 48 kHz
 - **channels**: `2ch` — processed stereo output; `6ch` — USB only, processed stereo plus raw microphones
+
+The I2S firmware (`i2s/`) configures the XVF3800 as the **I2S master**, outputting all three I2S clocks:
+
+- **MCLK**: 24.576 MHz (output from XVF3800)
+- **LRCLK**: 48 kHz (`48k` images) or 16 kHz (`16k` images) (output from XVF3800)
+- **BCLK**: 3.072 MHz (`48k` images) or 1.024 MHz (`16k` images) (`64 × LRCLK`, output from XVF3800)
 
 The six-channel USB firmware exposes the normal configured stereo outputs on channels 1 and 2 (1-based numbering), and the four raw microphone signals on channels 3 through 6. The raw microphone data has not undergone voice-enhancement processing, so its level is normally lower than that of the processed outputs. If the captured audio is used only for listening or speech recognition, its output level can be increased manually in the host software. For algorithm development, acoustic measurements, or calibration, keeping the original level is recommended to preserve the raw signal characteristics and the relative levels between microphones.
 
