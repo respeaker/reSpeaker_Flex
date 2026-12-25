@@ -25,7 +25,14 @@ The six-channel USB firmware exposes the normal configured stereo outputs on cha
 
 ## Changelog
 
-### v1.0.4 (Current)
+### v1.0.5 (Current)
+
+#### Fixed
+
+- Fixed 16 → 48 kHz upsampling on 48 kHz USB firmware builds (`usb_c48k2ch`, `usb_l48k2ch`). USB TX channels 1 and 2 now copy from the processed `i2s_tx_samps` buffer instead of re-muxing directly, restoring the 96-tap 3x polyphase anti-imaging FIR filter (`AUDIO_MGR_OP_UPSAMPLE`) and packing (`AUDIO_MGR_OP_PACKED`) and eliminating the 16 kHz spectral mirror.
+- Fixed the default `AUDIO_MGR_SYS_DELAY` for 48 kHz USB firmware builds from `12` to `-32` (via dedicated `usb_48k_*` scenario profiles) so AEC operates causally out of the box.
+
+### v1.0.4
 
 #### Added
 
